@@ -94,8 +94,8 @@ video{width:100%;aspect-ratio:16/10;background:#0b0a2a;border-radius:12px;displa
 .step{display:flex;gap:8px;align-items:flex-start;width:100%;color:var(--sub);padding:4px 0}.step:hover span{color:var(--brand)}.step i{width:17px;height:17px;border:1.5px solid var(--line-2);border-radius:50%;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center}.step i svg{width:11px;height:11px;stroke-width:3}.step.did i{background:var(--ok);border-color:var(--ok);color:#fff}
 .rwb{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:18px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:12px}.rwb>div{flex:1;min-width:200px}.rwb p{color:var(--sub)}
 .chip{margin:auto 12px 14px;display:flex;gap:10px;align-items:center;color:var(--sub);font-size:13px}
-#rwd{width:min(520px,calc(100vw - 32px))}#rwd h2{font-size:20px;margin-top:4px}.opts{display:grid;gap:8px;margin-top:18px}.opts button{border:1px solid var(--line-2);border-radius:10px;padding:11px 14px}.opts button:hover:enabled{border-color:var(--brand)}.opts .y{border-color:var(--ok);background:var(--ok-bg)}.opts .n{border-color:#f59e0b;background:#fffbeb}#fb p{margin:14px 0 10px}
-.cel{text-align:center;padding:10px 0 4px}.cel .ring{margin:0 auto 14px}.cel p{color:var(--sub);margin-top:6px}
+#rwd{width:min(560px,calc(100vw - 32px))}#rwd h2{font-size:20px;margin-top:4px;outline:0}#rwd .dl{position:relative}.qh{display:flex;justify-content:space-between;align-items:center;margin:-6px -8px 12px 0}.qh b{font-weight:500}.qx{padding:8px;border-radius:9px;display:flex;color:var(--sub)}.qx:hover{background:#f1f5f9;color:var(--text)}.segs{display:flex;gap:4px;margin-bottom:20px}.segs i{flex:1;height:7px;border-radius:9px;background:var(--brand-100)}.segs .g{background:linear-gradient(90deg,#AD3EF7,#3831FA)}.segs .ms{background:#f59e0b}.segs .c{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--brand)}#fb b{font-weight:500}.miss{list-style:none;padding:0!important;margin-top:18px!important}.miss li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);margin:0!important;color:var(--text)}.miss .btn{flex:none;padding:6px 12px}.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.conf i{position:absolute;left:50%;top:34%;width:8px;height:12px;border-radius:2px}#modes{display:flex;gap:10px;align-items:center}#modes:empty{display:none}.opts{display:grid;gap:8px;margin-top:18px}.opts button{border:1px solid var(--line-2);border-radius:10px;padding:11px 14px}.opts button:hover:enabled{border-color:var(--brand)}.opts .y{border-color:var(--ok);background:var(--ok-bg)}.opts .n{border-color:#f59e0b;background:#fffbeb}#fb p{margin:14px 0 10px}
+.cel{text-align:center;padding:10px 0 4px}.cel .ring{margin:0 auto 14px}.cel p{color:var(--sub);margin-top:6px}.cel p b{font-weight:500;color:var(--text)}
 /* dialogs */
 dialog{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 48px);margin:auto;color:var(--text);box-shadow:0 30px 80px rgba(3,0,51,.4)}dialog::backdrop{background:rgba(3,0,51,.45)}
 .dl{padding:24px 28px 28px}.dl .top{display:flex;justify-content:space-between;gap:20px}.dl h2{font-size:21px}.dl .top p{color:var(--sub);margin-top:4px;max-width:62ch}
@@ -112,10 +112,10 @@ dialog{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 32px))
 <div class="proto">
   <span class="t">View as</span>
   <div class="seg" role="group" aria-label="View the Academy as" id="roles"></div>
-  <span class="t">Rewards</span><div class="seg" role="group" aria-label="Reward option" id="modes"></div>
+  <span id="modes"></span>
   <span class="t">Progress</span><div class="seg" role="group" aria-label="Show progress as" id="demo"></div>
   <span class="sp"></span>
-  <button class="link" data-dlg="compare">Compare the rewards</button>
+  <button class="link" data-dlg="compare">How levels work</button>
   <button class="link" data-dlg="ways">How people find it</button>
   <button class="link" data-dlg="notes">Notes for the team</button>
 </div>
@@ -154,6 +154,10 @@ dialog{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 32px))
     <li><b>Who sees what.</b> Here, admins see every guide, managers see theirs and the employee guides, and employees see their own.</li>
     <li><b>Whether progress is saved to the account.</b> In this prototype it stays in your browser.</li>
   </ul>
+  <h3 class="h">To be reviewed: Skills</h3>
+  <p style="color:var(--sub);margin-top:4px">Parked for now. Six skills for each role, where people learn a job and then do it in Everperform. It proves more than a quiz, but Everperform would have to notice when someone does the task, so it takes longer to build.</p>
+  <ul><li><b>The strongest badges ask you to do something.</b> <a href="https://support.google.com/qwiklabs/answer/11286114?hl=en" target="_blank" rel="noopener">Google Cloud</a> ends each skill badge with a hands-on challenge. <a href="https://www.candu.ai/blog/contextual-learning-loop-canva-product-education" target="_blank" rel="noopener">Canva</a> puts the lesson next to a real, working canvas.</li></ul>
+  <div class="acts"><button class="btn" data-mode="skills">Preview skills</button></div>
   <h3 class="h">State of the videos</h3>
   <ul id="state"></ul>
 </div></dialog>
@@ -162,39 +166,38 @@ dialog{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 32px))
 
 <dialog id="rwd"><div class="dl" id="rwdb"></div></dialog>
 
-<dialog id="compare"><div class="dl"><div class="top"><div><h2>Two ways to reward learning</h2><p>The goal is people who can do things in Everperform without asking for help. The reward should prove that.</p></div><button data-x aria-label="Close"></button></div>
-  <div class="tbl"><table><thead><tr><th></th><th>A: Levels</th><th>B: Skills</th></tr></thead><tbody>
-    <tr><td>How you earn it</td><td>Watch a set of chapters, then answer two short questions. If you already know it, go straight to the check.</td><td>Learn one job, then do it in Everperform. Three skills make you Advanced, six make you an Expert.</td></tr>
-    <tr><td>What it proves</td><td>You understood it</td><td>You did it</td></tr>
-    <tr><td>Closest example</td><td>Salesforce Trailhead ranks</td><td>Google Cloud skill badges, Canva lessons</td></tr>
-    <tr><td>To build it</td><td>Save progress and check answers</td><td>The same, and Everperform has to notice when someone does the task</td></tr>
-    <tr><td>Main risk</td><td>People click through for the badge</td><td>Takes longer to build</td></tr>
-  </tbody></table></div>
-  <div class="rec"><b>Recommendation: Build B, and keep Novice, Advanced and Expert on top of it.</b><br>Start with one role and three skills. The quick checks from A can stand in for any task Everperform can't detect yet.</div>
-  <h3 class="h">What the research says</h3>
-  <ul>
-    <li><b>Game elements help motivation a little, and competence less.</b> A <a href="https://repository.hku.hk/handle/10722/348034" target="_blank" rel="noopener">2024 review of 35 studies</a> found a small gain in motivation (0.26) and minimal impact on how capable people felt. So a badge alone won't make anyone self-sufficient. Doing the task might.</li>
-    <li><b>Show progress, skip the leaderboard.</b> In a <a href="https://arxiv.org/pdf/2512.08551" target="_blank" rel="noopener">survey of 125 learners</a>, progress bars came first and leaderboards near the bottom.</li>
-    <li><b>Competition can backfire.</b> A <a href="https://link.springer.com/article/10.1007/s10648-025-10108-1" target="_blank" rel="noopener">review of 45 studies</a> advises limiting competition and favouring personal progress. A <a href="https://arxiv.org/pdf/2203.16175" target="_blank" rel="noopener">study of Duolingo users</a> found some chased the game and lost sight of the learning.</li>
-    <li><b>The strongest badges ask you to do something.</b> <a href="https://support.google.com/qwiklabs/answer/11286114?hl=en" target="_blank" rel="noopener">Google Cloud</a> ends each skill badge with a hands-on challenge. <a href="https://www.candu.ai/blog/contextual-learning-loop-canva-product-education" target="_blank" rel="noopener">Canva</a> puts the lesson next to a real, working canvas.</li>
-    <li><b>Trained customers cost less to support.</b> <a href="https://www.intellum.com/resources/blog/top-findings-on-the-business-impact-of-customer-education" target="_blank" rel="noopener">A Forrester survey</a> puts it at 15.5% less. A training vendor paid for it, so treat it as a hint.</li>
+<dialog id="compare"><div class="dl"><div class="top"><div><h2>How levels work</h2><p>People learn when it suits them, then get a quick win that shows they have it right.</p></div><button data-x aria-label="Close"></button></div>
+  <ul style="margin-top:16px">
+    <li><b>Three levels for each role:</b> Novice, Advanced and Expert. Each one covers a set of chapters.</li>
+    <li><b>Ten questions for each level.</b> People take the quiz when they are ready. Nobody is asked to do a task in Everperform.</li>
+    <li><b>All ten have to be right.</b> People see straight away if they are right. Missed ones come back at the end, with a link to the part of the video that explains them.</li>
+    <li><b>They can close the quiz at any point</b> and carry on later. Their answers are kept.</li>
+    <li><b>If they already know it,</b> they can take the quiz without watching first.</li>
   </ul>
-  <h3 class="h">Rules both options follow</h3>
+  <h3 class="h">Rules</h3>
   <ul>
     <li><b>Private.</b> Only you see your level. Admins see totals, never names.</li>
     <li><b>No ranking, points or streaks.</b> Everperform measures wellbeing. It shouldn't add pressure.</li>
-    <li><b>Never reward the sensitive things.</b> No badge for answering a pulse, submitting a review or raising a concern. That would change what people tell us.</li>
+    <li><b>Never reward the sensitive things.</b> Nothing for answering a pulse, submitting a review or raising a concern. That would change what people tell us.</li>
+  </ul>
+  <h3 class="h">What the research says</h3>
+  <ul>
+    <li><b>Game elements help motivation a little, and competence less.</b> A <a href="https://repository.hku.hk/handle/10722/348034" target="_blank" rel="noopener">2024 review of 35 studies</a> found a small gain in motivation (0.26) and minimal impact on how capable people felt. So the quiz has to teach, not only reward. That is why every answer comes with a reason.</li>
+    <li><b>Show progress, skip the leaderboard.</b> In a <a href="https://arxiv.org/pdf/2512.08551" target="_blank" rel="noopener">survey of 125 learners</a>, progress bars came first and leaderboards near the bottom.</li>
+    <li><b>Competition can backfire.</b> A <a href="https://link.springer.com/article/10.1007/s10648-025-10108-1" target="_blank" rel="noopener">review of 45 studies</a> advises limiting competition and favouring personal progress. A <a href="https://arxiv.org/pdf/2203.16175" target="_blank" rel="noopener">study of Duolingo users</a> found some chased the game and lost sight of the learning.</li>
+    <li><b>Trained customers cost less to support.</b> <a href="https://www.intellum.com/resources/blog/top-findings-on-the-business-impact-of-customer-education" target="_blank" rel="noopener">A Forrester survey</a> puts it at 15.5% less. A training vendor paid for it, so treat it as a hint.</li>
   </ul>
   <h3 class="h">How we would know it works</h3>
   <ul>
-    <li><b>Support questions per active user,</b> before and after they earn a skill.</li>
+    <li><b>Support questions per active user,</b> before and after they earn a level.</li>
+    <li><b>Questions people miss most.</b> They show which chapter, or which screen, needs to be clearer.</li>
     <li><b>Coach questions answered</b> without passing to a person.</li>
-    <li><b>Managers who set up their first conversation</b> without help.</li>
   </ul>
 </div></dialog>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="questions.js"></script>
 <script src="rewards.js"></script>
 <script>addEventListener('hashchange', route); route();</script>
 </body>
