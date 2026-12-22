@@ -74,7 +74,7 @@ function watch(id, n) { const v = V[id]; const resume = n === 'resume', i0 = res
   const paint = i => { const s = seen(id); lis.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', s.includes(k)); l.querySelector('.n').innerHTML = s.includes(k) && k !== i ? icon('check') : k + 1; if (k === i) l.querySelector('button').setAttribute('aria-current', 'true'); else l.querySelector('button').removeAttribute('aria-current'); });
     main.querySelectorAll('.n svg').forEach(x => { x.style.width = x.style.height = '13px'; }); $('#cnt').textContent = s.length ? `${s.length} of ${v.ch.length} watched` : mins(v.dur); $('#now').textContent = `Chapter ${i + 1}: ${v.ch[i][0]}`; $('#rwslot').innerHTML = rewardWatch(id, i + 1); };
   const at = t => v.ch.reduce((a, c, i) => (c[1] <= t + .05 ? i : a), 0);
-  const seek = t => { const f = () => { vid.currentTime = t; }; if (vid.readyState >= 1) f(); else vid.addEventListener('loadedmetadata', f, { once: true }); };
+  const seek = t => { const v0 = vid, f = () => { v0.currentTime = t; }; if (v0.readyState >= 1) f(); else v0.addEventListener('loadedmetadata', f, { once: true }); };
   const mark = t => { const i = at(t), s = seen(id); if (t > end(i) - 3 && !s.includes(i)) { store.set('seen.' + id, [...new Set([...store.get('seen.' + id, []), i])]); paint(i); } };
   vid.ontimeupdate = () => { if (vid.seeking) return; const t = vid.currentTime, i = at(t); if (vid.played.length) store.set('pos.' + id, t > v.dur - 4 ? 0 : t); if (i !== cur) { cur = i; paint(i); history.replaceState(null, '', href(id, i + 1)); } if (!vid.paused) mark(t); };
   vid.onended = () => mark(v.dur - .1);
