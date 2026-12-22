@@ -40,7 +40,7 @@ const ASK = {
 let role = store.get('role', 'manager'), q = '', vid = null, coachLog = [];
 if (!ROLES[role]) role = 'manager';
 const own = r => [`${r}/onboarding`, `${r}/enablement`], visible = () => [...own(role), ...ROLES[role].also.flatMap(own)];
-const seen = id => store.get('seen.' + id, []), pct = id => Math.round(100 * seen(id).length / V[id].ch.length);
+let seen = id => store.get('seen.' + id, []); const pct = id => Math.round(100 * seen(id).length / V[id].ch.length);
 const chIndex = (id, title) => Math.max(0, V[id].ch.findIndex(c => c[0] === title));
 const who = id => ROLES[id.split('/')[0]].label, name = id => TEXT[id][0];
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
@@ -58,7 +58,7 @@ function guide(id) { const v = V[id], p = pct(id), pos = store.get('pos.' + id, 
 function home() { const R = ROLES[role], ids = own(role);
   const fresh = ids.flatMap(id => V[id].ch.map((c, i) => c[2] ? row(id, i) : '')).join('');
   main.innerHTML = `<div class="wrap"><div class="head"><div><h2>${R.title}</h2><p>${R.intro}</p></div><label class="find">${icon('search')}<input id="q" type="search" placeholder="Find a topic, like heatmap" aria-label="Find a topic" value="${esc(q)}"></label></div>
-  <div id="res"></div><div id="rest"><div class="path">${ids.map(guide).join('')}</div>
+  <div id="res"></div><div id="rest">${rewardHome()}<div class="path">${ids.map(guide).join('')}</div>
   <div class="two"><section class="sec"><h3>Questions people ask</h3><p>Go straight to the part that answers it.</p><div class="rows">${ASK[role].map(([t, id, c]) => { const i = c ? chIndex(id, c) : 0; return `<button class="row" data-go="${href(id, i + 1)}"><span class="x"><b>${esc(t)}</b></span><span class="time">${mmss(V[id].ch[i][1])}</span></button>`; }).join('')}</div></section>
   ${fresh ? `<section class="sec"><h3>Recently updated</h3><p>Chapters updated for release 3.8.5.</p><div class="rows">${fresh}</div></section>` : ''}</div>
   ${R.also.length ? `<section class="sec"><h3>${R.alsoTitle}</h3><p>${R.alsoText}</p><div class="rows">${R.also.flatMap(own).map(id => `<button class="row" data-go="${href(id, 1)}"><span class="x"><b>${esc(name(id))}</b><span>${who(id)} ${KIND[id.split('/')[1]].toLowerCase()}</span></span><span class="meta">${mins(V[id].dur)}</span></button>`).join('')}</div></section>` : ''}</div></div>`;
@@ -67,15 +67,15 @@ function home() { const R = ROLES[role], ids = own(role);
 function watch(id, n) { const v = V[id]; const resume = n === 'resume', i0 = resume ? 0 : Math.min(v.ch.length, Math.max(1, +n || 1)) - 1;
   const t0 = resume ? store.get('pos.' + id, 0) : v.ch[i0][1]; const pair = own(id.split('/')[0]), nextId = pair[0] === id ? pair[1] : null;
   main.innerHTML = `<div class="wrap wide"><button class="back" data-go="#/">${icon('left')}Academy</button><div class="watch"><div><video id="v" controls playsinline preload="metadata" poster="media/${v.file}.jpg" src="media/${v.file}.mp4"></video><h2>${esc(name(id))}</h2><p class="now" id="now"></p>
-  <div class="acts"><button class="btn" id="copy">${icon('link')}<span>Copy link to this chapter</span></button><button class="btn" id="askc">Ask Coach</button>${nextId ? `<button class="btn" data-go="${href(nextId, 1)}">Next guide: ${esc(name(nextId))}</button>` : ''}</div></div>
+  <div class="acts"><button class="btn" id="copy">${icon('link')}<span>Copy link to this chapter</span></button><button class="btn" id="askc">Ask Coach</button>${nextId ? `<button class="btn" data-go="${href(nextId, 1)}">Next guide: ${esc(name(nextId))}</button>` : ''}</div><div id="rwslot"></div></div>
   <aside class="chs"><header><b>Chapters</b><span class="meta" id="cnt"></span></header><ol>${v.ch.map((c, i) => `<li data-i="${i}"><button><span class="n">${i + 1}</span><span class="c">${esc(c[0])}</span><span class="s">${mmss(c[1])}</span></button></li>`).join('')}</ol></aside></div></div>`;
   vid = $('#v'); let cur = -1; const lis = [...main.querySelectorAll('.chs li')];
   const end = i => (v.ch[i + 1] ? v.ch[i + 1][1] : v.dur);
   const paint = i => { const s = seen(id); lis.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('done', s.includes(k)); l.querySelector('.n').innerHTML = s.includes(k) && k !== i ? icon('check') : k + 1; if (k === i) l.querySelector('button').setAttribute('aria-current', 'true'); else l.querySelector('button').removeAttribute('aria-current'); });
-    main.querySelectorAll('.n svg').forEach(x => { x.style.width = x.style.height = '13px'; }); $('#cnt').textContent = s.length ? `${s.length} of ${v.ch.length} watched` : mins(v.dur); $('#now').textContent = `Chapter ${i + 1}: ${v.ch[i][0]}`; };
+    main.querySelectorAll('.n svg').forEach(x => { x.style.width = x.style.height = '13px'; }); $('#cnt').textContent = s.length ? `${s.length} of ${v.ch.length} watched` : mins(v.dur); $('#now').textContent = `Chapter ${i + 1}: ${v.ch[i][0]}`; $('#rwslot').innerHTML = rewardWatch(id, i + 1); };
   const at = t => v.ch.reduce((a, c, i) => (c[1] <= t + .05 ? i : a), 0);
   const seek = t => { const f = () => { vid.currentTime = t; }; if (vid.readyState >= 1) f(); else vid.addEventListener('loadedmetadata', f, { once: true }); };
-  const mark = t => { const i = at(t), s = seen(id); if (t > end(i) - 3 && !s.includes(i)) { store.set('seen.' + id, [...s, i]); paint(i); } };
+  const mark = t => { const i = at(t), s = seen(id); if (t > end(i) - 3 && !s.includes(i)) { store.set('seen.' + id, [...new Set([...store.get('seen.' + id, []), i])]); paint(i); } };
   vid.ontimeupdate = () => { if (vid.seeking) return; const t = vid.currentTime, i = at(t); if (vid.played.length) store.set('pos.' + id, t > v.dur - 4 ? 0 : t); if (i !== cur) { cur = i; paint(i); history.replaceState(null, '', href(id, i + 1)); } if (!vid.paused) mark(t); };
   vid.onended = () => mark(v.dur - .1);
   lis.forEach((l, k) => { l.firstChild.onclick = () => { cur = k; paint(k); seek(v.ch[k][1]); vid.play().catch(() => {}); history.replaceState(null, '', href(id, k + 1)); }; });
@@ -85,8 +85,9 @@ function watch(id, n) { const v = V[id]; const resume = n === 'resume', i0 = res
 function nav() { const cur = location.hash.slice(2), b = (h, t) => `<button data-go="#/${h}" class="${(h ? cur.startsWith(h) : !cur) ? 'on' : ''}">${t}</button>`;
   $('#nav').innerHTML = b('', 'Home') + `<div class="lbl">Your guides</div>` + b(`${role}/onboarding`, 'Onboarding') + b(`${role}/enablement`, 'Enablement') + (ROLES[role].also.length ? ROLES[role].also.map(r => `<div class="also"><div class="lbl">For ${ROLES[r].label.toLowerCase()}s</div>` + b(`${r}/onboarding`, 'Onboarding').replace('>Onb', ` aria-label="${ROLES[r].label} onboarding">Onb`) + b(`${r}/enablement`, 'Enablement').replace('>Ena', ` aria-label="${ROLES[r].label} enablement">Ena`) + '</div>').join('') : '');
   $('#rail').innerHTML = `<img src="fonts/logo-small.svg" alt="Everperform">${(role === 'employee' ? ['inbox', 'chart'] : ['dash', 'inbox', 'bell', 'chart']).map(n => `<span>${icon(n)}</span>`).join('')}<span class="g"></span><span>${icon('plus')}</span><button class="on" id="railcap" data-go="#/" aria-label="Academy" title="Academy">${icon('cap')}</button><span>${icon('gear')}</span><span>${icon('user')}</span>`;
+  rewardBar(); $('#chip').innerHTML = level() ? `${ring(level() / 3, 24)}<span>${LN[level() - 1]}</span>` : '';
   $('#roles').innerHTML = Object.entries(ROLES).map(([k, r]) => `<button data-role="${k}" aria-pressed="${k === role}">${r.label}</button>`).join(''); }
-function route() { const [a, b, n] = location.hash.slice(2).split('/'), id = `${a}/${b}`; vid = null;
+function route() { const [a, b, n] = location.hash.slice(2).split('/'), id = `${a}/${b}`; if (vid) { vid.ontimeupdate = vid.onended = null; vid.pause(); } vid = null;
   if (V[id]) { if (!visible().includes(id)) { role = a; store.set('role', role); } nav(); watch(id, n); } else { nav(); home(); } main.scrollTop = 0; }
 // Coach: sample answers, each one ending on a real chapter.
 function coach(open) { const c = $('#coach'); c.classList.toggle('open', open); $('#fab').setAttribute('aria-expanded', open); if (open) { if (!coachLog.length) coachLog = [['c', 'Hi. What would you like to know?']]; talk(); } }
@@ -97,8 +98,7 @@ const dlg = id => $('#' + id).showModal();
 const TRY = { coach: () => { coachLog = []; coach(true); ask(ASK[role][0][0]); }, menu: () => { go('#/'); const b = $('#railcap'); b && b.animate([{ boxShadow: '0 0 0 0 rgba(56,49,250,.6)' }, { boxShadow: '0 0 0 14px rgba(56,49,250,0)' }], { duration: 900, iterations: 3 }); }, link: () => { const x = ASK[role][0]; go(href(x[1], chIndex(x[1], x[2]) + 1)); },
   welcome: () => { const id = `${role}/onboarding`; $('#wimg').src = `media/${V[id].file}.jpg`; $('#wh').textContent = 'Welcome to Everperform'; $('#wp').textContent = `${TEXT[id][1]} It takes ${mins(V[id].dur)}, in ${V[id].ch.length} short chapters, and you can stop at any point.`; $('#wgo').onclick = () => { $('#welcome').close(); go(href(id, 1)); }; dlg('welcome'); } };
 document.addEventListener('click', e => { const t = e.target.closest('[data-go],[data-role],[data-dlg],[data-try],[data-ask],[data-x],[data-x2]'); if (!t) return; const d = t.dataset;
-  if (d.go) { if (innerWidth < 820) coach(false); go(d.go); } else if (d.role) { role = d.role; store.set('role', role); q = ''; coachLog = []; coach(false); go('#/'); } else if (d.dlg) dlg(d.dlg); else if (d.try) { t.closest('dialog').close(); TRY[d.try](); } else if (d.ask) ask(d.ask); else t.closest('dialog').close(); });
+  if (d.go) { const o = t.closest('dialog'); if (o) o.close(); if (innerWidth < 820) coach(false); go(d.go); } else if (d.role) { role = d.role; store.set('role', role); q = ''; coachLog = []; coach(false); go('#/'); } else if (d.dlg) dlg(d.dlg); else if (d.try) { t.closest('dialog').close(); TRY[d.try](); } else if (d.ask) ask(d.ask); else t.closest('dialog').close(); });
 $('#fab').onclick = () => coach(!$('#coach').classList.contains('open')); $('#coachx').onclick = () => coach(false); $('#coachx').innerHTML = icon('x'); document.querySelectorAll('[data-x]').forEach(b => { b.innerHTML = icon('x'); });
 addEventListener('keydown', e => { if (e.key === 'Escape') coach(false); });
 $('#state').innerHTML = STATE.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('');
-addEventListener('hashchange', route); route();
