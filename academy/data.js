@@ -476,7 +476,7 @@ const V = {
  },
  "employee/enablement": {
   "file": "employee-enablement",
-  "dur": 776.8,
+  "dur": 770.3,
   "ch": [
    [
     "Welcome",
@@ -486,65 +486,65 @@ const V = {
    ],
    [
     "Your conversations in the inbox",
-    76,
+    73,
     0,
     ""
    ],
    [
     "Who sees your answers",
-    125,
+    122,
     0,
     "privacy confidential transparent draft"
    ],
    [
     "Answer a performance review",
-    196,
-    0,
-    ""
+    194,
+    1,
+    "elli draft dictate microphone"
    ],
    [
     "Score and submit",
-    278,
+    287,
     0,
     ""
    ],
    [
     "Development reviews",
-    323,
+    332,
     0,
     ""
    ],
    [
     "Manager conversations",
-    415,
+    425,
     0,
     ""
    ],
    [
     "Your goals",
-    485,
+    494,
     0,
     ""
    ],
    [
-    "Your own goals conversation",
-    591,
-    0,
-    ""
+    "Set your own goals",
+    600,
+    1,
+    "create new action ticket"
    ],
    [
     "Your manager's feedback",
-    669,
+    663,
     0,
     ""
    ],
    [
     "Getting help",
-    711,
+    705,
     0,
     "coach chat support"
    ]
   ]
  }
 };
-const STATE = [["Five of the six guides", "The chapters where the steps changed in releases 3.8.3 to 3.8.5 are re-recorded. Some other chapters still show small visual differences, like the older ticket header."], ["Employee enablement", "Chapter 9 still shows the old way to start a goals conversation. It is the next one to re-record."]];
+const STATE = [["All six guides", "The chapters where the steps changed in releases 3.8.3 to 3.8.5 are re-recorded. Some other chapters still show small visual differences, like the older ticket header."]];

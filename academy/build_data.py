@@ -5,17 +5,18 @@ OV = os.path.expanduser('~/Documents/EP Senior Product Manager/Onboarding Videos
 C = json.load(open(f'{OV}/_toc_work/cfg.json'))
 # key in cfg.json, chapter shown on the poster, chapters updated for release 3.8.5
 VID = {'admin/onboarding': ('adm_onb', 18, [18]), 'admin/enablement': ('adm_enb', 5, [5, 7, 9, 12]), 'manager/onboarding': ('mgr_onb', 3, [3]),
-       'manager/enablement': ('mgr_enb', 3, [11, 12]), 'employee/onboarding': ('emp_onb', 8, [9]), 'employee/enablement': ('emp_enb', 4, [])}
+       'manager/enablement': ('mgr_enb', 3, [11, 12]), 'employee/onboarding': ('emp_onb', 8, [9]), 'employee/enablement': ('emp_enb', 4, [4, 9])}
 WORDS = {'Your dashboard': 'home inbox experience signals trending productivity wellbeing cards', 'People': 'add user invite role manager reset password', 'Log leave': 'holiday away',
          'Set up conversations for your team': 'schedule automation review send now', 'Privacy, ratings and the overall score': 'confidential transparent email resubmission',
          'Who sees your answers': 'privacy confidential transparent draft', 'Elli, reports and going live': 'ai insights drafting weekly summary send now', 'Single sign-on': 'sso microsoft login password',
+         'Answer a performance review': 'elli draft dictate microphone', 'Set your own goals': 'create new action ticket',
          'Getting help': 'coach chat support', 'Elli, your AI assistant': 'ai ask question', 'Performance reports': 'scorecard risk signals measures', 'Notifications': 'email digest recipients'}
 out = {}
 for k, (v, p, new) in VID.items():
     c = C[v]; f = k.replace('/', '-'); src = f"{OV}/{c['dst']}"
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]))
     out[k] = {'file': f, 'dur': round(d, 1), 'ch': [[x['title'], math.ceil(x['start'] / 30), 1 if x['n'] in new else 0, WORDS.get(x['title'], '')] for i, x in enumerate(c['chapters'])]}
-    if '--media' in sys.argv:
+    if '--media' in sys.argv and (sys.argv[-1] == '--media' or k == sys.argv[-1]):  # --media [guide] for one guide only
         os.makedirs(f'{A}/media', exist_ok=True)
         t = c['chapters'][p - 1]['card'][1] / 30 + (9 if v != 'emp_onb' else 0.8)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', src, '-frames:v', '1', '-vf', 'crop=1440:690:0:0,scale=1000:-2', '-q:v', '4', f'{A}/media/{f}.jpg'], check=True)
